@@ -1,6 +1,6 @@
 # Dormakaba dKey
 
-Dormakaba dKey-Integration für Gladys Assistant.
+Entriegeln Sie Ihre Dormakaba dKey-Schlösser aus Gladys über lokales Bluetooth.
 
 ## Installation
 
@@ -10,12 +10,26 @@ Dormakaba dKey-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und tragen Sie ein:
+
+- **Bluetooth-Adresse**: MAC-Adresse des Schlosses (z. B. `AA:BB:CC:DD:EE:FF`);
+- **Aktivierungscode**: der Code der dKey-Karte;
+- **Aktualisierungsintervall**: wie oft das Schloss gelesen wird (mindestens 60 s).
+
+Nutzen Sie **Verbindung zum Schloss testen** und fügen Sie das Gerät dann aus der Erkennungsliste hinzu. Der Zugriff ist rein lokal: Der Gladys-Host muss in Bluetooth-Reichweite des Schlosses sein.
+
+> **Einschränkung:** Diese Version enthält die Logik der Integration (Gerät, Szenen, Widget), aber noch keinen Bluetooth-Funktransport. Ein echtes Schloss ist daher nicht erreichbar; der Verbindungstest meldet es als nicht erreichbar.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Das Gerät hat eine Funktion **Schloss** (1 = verriegelt) und eine Funktion **Batterie**. Ein dKey verriegelt sich selbst wieder: Sie können es nur **entriegeln** (Wert 0); Fernverriegelung wird abgelehnt.
+
+## Szenen und Dashboards
+
+- **Auslöser** _Schlossstatus geändert_: wird ausgelöst, wenn eine Messung das Schloss ver- oder entriegelt erkennt (Filter Schloss und Status; Variable `state`). Befehle aus Gladys lösen ihn nicht aus, um Szenenschleifen zu vermeiden.
+- **Aktionen** _Schloss entriegeln_ (Ausgabe `unlocked`) und _Schloss aktualisieren_ (Ausgabe `locked`).
+- **Widget** _Dormakaba-Schloss_: Status, Batterie, Verbindung und Entriegeln-Schaltfläche.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-dormakaba-dkey/issues).
+Fragen oder Probleme? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder öffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-dormakaba-dkey/issues).

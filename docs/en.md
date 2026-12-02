@@ -1,6 +1,6 @@
 # Dormakaba dKey
 
-Serrures Dormakaba
+Unlock your Dormakaba dKey locks from Gladys, over local Bluetooth.
 
 ## Installation
 
@@ -10,11 +10,25 @@ Serrures Dormakaba
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Bluetooth address**: MAC address of the lock (e.g. `AA:BB:CC:DD:EE:FF`);
+- **Activation code**: the code of the dKey card;
+- **Refresh interval**: how often the lock is read (60 s minimum).
+
+Use **Test the connection to the lock**, then add the device from the discovery list. Access is local only: the Gladys host must be within Bluetooth range of the lock.
+
+> **Limitation:** this version ships the integration logic (device, scenes, widget) but no Bluetooth radio transport yet, so a real lock cannot be reached. The connection test then reports the lock as unreachable.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The device has a **Lock** feature (1 = locked) and a **Battery** feature. A dKey relocks by itself: you can only **unlock** it (set the value to 0); locking remotely is refused.
+
+## Scenes and dashboards
+
+- **Trigger** _Lock state changed_: fired when a read sees the lock locked or unlocked (filter by lock and state; variable `state`). Commands sent from Gladys do not fire it, to avoid scene loops.
+- **Actions** _Unlock a lock_ (output `unlocked`) and _Refresh a lock_ (output `locked`).
+- **Widget** _Dormakaba lock_: lock state, battery, connection and an unlock button.
 
 ## Help
 

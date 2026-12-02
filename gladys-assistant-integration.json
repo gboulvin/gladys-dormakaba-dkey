@@ -3,79 +3,99 @@
   "type": "device",
   "name": "Dormakaba dKey",
   "description": {
-    "en": "Serrures Dormakaba",
-    "fr": "Intégration Dormakaba dKey pour Gladys Assistant.",
-    "de": "Dormakaba dKey-Integration für Gladys Assistant.",
-    "es": "Integración de Dormakaba dKey para Gladys Assistant."
+    "en": "Unlock your Dormakaba dKey locks from Gladys over local Bluetooth",
+    "fr": "Déverrouillez vos serrures Dormakaba dKey depuis Gladys en Bluetooth local",
+    "de": "Entriegeln Sie Ihre Dormakaba dKey-Schlösser über lokales Bluetooth",
+    "es": "Desbloquee sus cerraduras Dormakaba dKey desde Gladys por Bluetooth local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-dormakaba-dkey:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-dormakaba-dkey/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the Bluetooth address of the lock and the activation code of its dKey card. The Gladys host must be within Bluetooth range.",
+        "fr": "Saisissez l'adresse Bluetooth de la serrure et le code d'activation de sa carte dKey. L'hôte Gladys doit être à portée Bluetooth.",
+        "de": "Geben Sie die Bluetooth-Adresse des Schlosses und den Aktivierungscode der dKey-Karte ein. Der Gladys-Host muss in Bluetooth-Reichweite sein.",
+        "es": "Introduzca la dirección Bluetooth de la cerradura y el código de activación de su tarjeta dKey. El host de Gladys debe estar al alcance del Bluetooth."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/dormakaba_dkey/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "address",
+      "type": "text",
+      "label": {
+        "en": "Bluetooth address",
+        "fr": "Adresse Bluetooth",
+        "de": "Bluetooth-Adresse",
+        "es": "Dirección Bluetooth"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "MAC address of the lock.",
+        "fr": "Adresse MAC de la serrure.",
+        "de": "MAC-Adresse des Schlosses.",
+        "es": "Dirección MAC de la cerradura."
+      },
+      "placeholder": {
+        "en": "e.g. AA:BB:CC:DD:EE:FF",
+        "fr": "ex. AA:BB:CC:DD:EE:FF",
+        "de": "z. B. AA:BB:CC:DD:EE:FF",
+        "es": "p. ej. AA:BB:CC:DD:EE:FF"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "activation_code",
+      "type": "secret",
+      "label": {
+        "en": "Activation code",
+        "fr": "Code d'activation",
+        "de": "Aktivierungscode",
+        "es": "Código de activación"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Code printed on the dKey card.",
+        "fr": "Code imprimé sur la carte dKey.",
+        "de": "Auf der dKey-Karte aufgedruckter Code.",
+        "es": "Código impreso en la tarjeta dKey."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the lock is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la serrure, en secondes (une minute minimum).",
+        "de": "Wie oft das Schloss gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la cerradura, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +105,191 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection to the lock",
+        "fr": "Tester la connexion à la serrure",
+        "de": "Verbindung zum Schloss testen",
+        "es": "Probar la conexión con la cerradura"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "lock_state_changed",
+      "label": {
+        "en": "Lock state changed",
+        "fr": "État de la serrure modifié",
+        "de": "Schlossstatus geändert",
+        "es": "Estado de la cerradura modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A lock was seen locked or unlocked (not fired by commands sent from Gladys).",
+        "fr": "Une serrure a été vue verrouillée ou déverrouillée (pas déclenché par les commandes de Gladys).",
+        "de": "Ein Schloss wurde ver- oder entriegelt erkannt (nicht bei Befehlen aus Gladys).",
+        "es": "Se detectó una cerradura bloqueada o desbloqueada (no por órdenes de Gladys)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "locked",
+              "label": {
+                "en": "Locked",
+                "fr": "Verrouillée",
+                "de": "Verriegelt",
+                "es": "Bloqueada"
+              }
+            },
+            {
+              "value": "unlocked",
+              "label": {
+                "en": "Unlocked",
+                "fr": "Déverrouillée",
+                "de": "Entriegelt",
+                "es": "Desbloqueada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "unlock_door",
+      "label": {
+        "en": "Unlock a lock",
+        "fr": "Déverrouiller une serrure",
+        "de": "Schloss entriegeln",
+        "es": "Desbloquear una cerradura"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Unlock a dKey lock; it relocks by itself.",
+        "fr": "Déverrouille une serrure dKey ; elle se reverrouille seule.",
+        "de": "Entriegelt ein dKey-Schloss; es verriegelt sich selbst wieder.",
+        "es": "Desbloquea una cerradura dKey; se vuelve a bloquear sola."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "unlocked",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Unlocked",
+            "fr": "Déverrouillée",
+            "de": "Entriegelt",
+            "es": "Desbloqueada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_lock",
+      "label": {
+        "en": "Refresh a lock",
+        "fr": "Rafraîchir une serrure",
+        "de": "Schloss aktualisieren",
+        "es": "Actualizar una cerradura"
+      },
+      "description": {
+        "en": "Read the lock now and publish its state and battery.",
+        "fr": "Lit la serrure maintenant et publie son état et sa batterie.",
+        "de": "Liest das Schloss jetzt und veröffentlicht Status und Batterie.",
+        "es": "Lee la cerradura ahora y publica su estado y batería."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "locked",
+          "type": "boolean",
+          "label": {
+            "en": "Locked",
+            "fr": "Verrouillée",
+            "de": "Verriegelt",
+            "es": "Bloqueada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "lock_status",
+      "label": {
+        "en": "Dormakaba lock",
+        "fr": "Serrure Dormakaba",
+        "de": "Dormakaba-Schloss",
+        "es": "Cerradura Dormakaba"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Lock state, battery, connection and an unlock button.",
+        "fr": "État de la serrure, batterie, connexion et bouton de déverrouillage.",
+        "de": "Schlossstatus, Batterie, Verbindung und Entriegeln-Schaltfläche.",
+        "es": "Estado de la cerradura, batería, conexión y botón de desbloqueo."
+      },
+      "icon": "lock",
+      "action_timeout_seconds": 30
     }
   ]
 }
