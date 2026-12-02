@@ -17,6 +17,10 @@ the notes of the version's GitHub Release.
 - Scene trigger `lock_state_changed`, scene actions `unlock_door` and `refresh_lock`, dashboard widget `lock_status`.
 - Manifest texts and documentation in English, French, German and Spanish; new cover image.
 
+### Fixed
+
+- Manifest: the `address` setting uses the `string` field type, so the store admission checks pass.
+
 ### Removed
 
 - The template demo devices (weather station, switch, light, plug, motion sensor, camera) and the Open-Meteo example.

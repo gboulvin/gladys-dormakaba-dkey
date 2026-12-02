@@ -44,7 +44,7 @@
     },
     {
       "key": "address",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Bluetooth address",
         "fr": "Adresse Bluetooth",
