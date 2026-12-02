@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - First version of the Dormakaba dKey integration, created from the Gladys JavaScript template.
@@ -29,4 +31,5 @@ the notes of the version's GitHub Release.
 
 - No Bluetooth radio transport is shipped yet (`src/dkey.js` takes an injectable transport): a real lock is not reachable.
 
-[Unreleased]: https://github.com/gboulvin/gladys-dormakaba-dkey/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-dormakaba-dkey/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-dormakaba-dkey/releases/tag/v1.1.0
